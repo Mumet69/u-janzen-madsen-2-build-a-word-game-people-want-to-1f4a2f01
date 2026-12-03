@@ -1,0 +1,97 @@
+/* styles.css — the look of Rhyme Relay: one dark board, one warm accent,
+   big readable tiles. No network, no fonts fetched: system stack only. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #17130c;
+  color: #f5ead6;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 40px; }
+.hidden { display: none !important; }
+.title {
+  margin: 6px 0 2px;
+  font-size: 52px;
+  letter-spacing: 4px;
+  color: #ffb63d;
+  text-align: center;
+}
+.tagline { text-align: center; color: #d8c9a8; margin: 0 0 22px; font-size: 19px; }
+.card {
+  background: #241d12;
+  border: 1px solid #4a3d24;
+  border-radius: 14px;
+  padding: 22px 26px;
+}
+.card h2 { margin: 0 0 10px; color: #ffb63d; font-size: 24px; }
+.rules { margin: 0 0 12px; padding-left: 24px; }
+.rules li { margin: 8px 0; }
+.word {
+  display: inline-block;
+  background: #3a2f1a;
+  border: 1px solid #ffb63d;
+  color: #ffd98a;
+  border-radius: 6px;
+  padding: 1px 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.twist { background: #2e2410; border-left: 4px solid #ffb63d; padding: 10px 14px; border-radius: 0 8px 8px 0; }
+.note { color: #c9b98f; font-size: 15px; }
+.controls { font-size: 15px; color: #c9b98f; }
+kbd {
+  background: #3a2f1a; border: 1px solid #6b5a35; border-bottom-width: 3px;
+  border-radius: 5px; padding: 0 7px; font-family: inherit; font-size: 14px;
+}
+
+.btn {
+  background: #ffb63d; color: #241a05; border: none; border-radius: 9px;
+  padding: 11px 20px; font-size: 17px; font-weight: 700; cursor: pointer;
+}
+.btn:hover { background: #ffc95e; }
+.btn:disabled { background: #5c4f33; color: #9c8f6d; cursor: default; }
+.btn.big { display: block; margin: 18px auto 4px; padding: 14px 30px; font-size: 20px; }
+.btn.ghost { background: transparent; color: #d8c9a8; border: 1px solid #6b5a35; }
+/* HUD: clock, score, chain, rhymes left, hints. */
+.hud { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.hud-time { font-size: 34px; font-weight: 800; color: #ffb63d; line-height: 1; }
+.hud-time .hud-label { font-size: 13px; color: #c9b98f; margin-left: 3px; font-weight: 400; }
+.hud-bar { flex: 1; min-width: 120px; height: 12px; background: #2e2410; border-radius: 6px; overflow: hidden; }
+.hud-fill { height: 100%; width: 100%; background: #ffb63d; }
+.hud-fill.low { background: #ff5d47; }
+.hud-stat { font-size: 15px; color: #c9b98f; }
+.hud-stat b { color: #f5ead6; font-size: 19px; }
+/* The chain: word tiles joined by arrows. */
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 54px; margin: 10px 0 6px; }
+.tile {
+  background: #2e2410; border: 1px solid #6b5a35; border-radius: 8px;
+  padding: 9px 14px; font-size: 21px; font-weight: 700; letter-spacing: 2px;
+}
+.tile-opener { border-color: #8a7a52; color: #d8c9a8; }
+.tile-latest { background: #ffb63d; color: #241a05; border-color: #ffb63d; }
+.chain-arrow { color: #8a7a52; font-size: 20px; }
+.prompt { font-size: 19px; margin: 8px 0 4px; }
+.hint-chip {
+  display: inline-block; background: #2e4a2a; color: #bfe8b4; border-radius: 8px;
+  padding: 6px 12px; margin: 4px 0 10px; font-size: 16px;
+}
+
+.guess-row { display: flex; gap: 10px; margin: 8px 0; }
+#guess-input {
+  flex: 1; background: #241d12; color: #f5ead6; border: 2px solid #6b5a35;
+  border-radius: 9px; padding: 12px 14px; font-size: 20px; letter-spacing: 1px;
+}
+#guess-input:focus { outline: none; border-color: #ffb63d; }
+.feedback { min-height: 26px; margin: 6px 0 12px; font-size: 17px; }
+.feedback.ok { color: #8fd68a; }
+.feedback.bad { color: #ff8a7a; }
+.play-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+/* End screen. */
+.final-score { text-align: center; font-size: 56px; font-weight: 800; color: #ffb63d; margin: 6px 0 2px; }
+.final-label { font-size: 20px; color: #c9b98f; font-weight: 400; }
+.stats { display: flex; gap: 12px; justify-content: center; margin: 10px 0 14px; flex-wrap: wrap; }
+.stat { background: #2e2410; border-radius: 10px; padding: 10px 18px; text-align: center; min-width: 120px; }
+.stat b { display: block; font-size: 26px; color: #ffd98a; }
+.stat span { font-size: 13px; color: #c9b98f; }
